@@ -1,0 +1,45 @@
+{
+  "name": "unclip-find",
+  "version": "0.1.0",
+  "description": "Reveal and highlight text hidden behind CSS clipping and collapsed webpage content.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "demo": "node scripts/serve-demo.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run test:unit",
+    "test:unit": "vitest run tests/unit",
+    "test:unit:watch": "vitest tests/unit",
+    "test:browser": "npm run build && playwright test",
+    "check": "npm run typecheck && npm run lint && npm run test:unit && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.1",
+    "@playwright/test": "1.61.1",
+    "@types/chrome": "0.3.7",
+    "@types/node": "22.15.32",
+    "esbuild": "0.28.2",
+    "eslint": "9.39.1",
+    "fflate": "0.8.3",
+    "globals": "17.14.0",
+    "jsdom": "26.1.0",
+    "prettier": "3.10.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "4.1.12"
+  },
+  "dependencies": {
+    "re2js": "2.10.0"
+  }
+}

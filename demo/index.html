@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UnclipFind benchmark</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      body {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 24px 120px;
+        line-height: 1.5;
+      }
+      h1 {
+        margin-bottom: 0;
+      }
+      .lede {
+        margin-top: 4px;
+        color: #667085;
+      }
+      section {
+        margin: 24px 0;
+        padding: 18px;
+        border: 1px solid #aeb5c0;
+        border-radius: 10px;
+      }
+      section h2 {
+        margin-top: 0;
+        font-size: 18px;
+      }
+      .test-box {
+        background: rgba(127, 127, 127, 0.08);
+      }
+      .ellipsis {
+        width: 180px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .clamp {
+        display: -webkit-box;
+        width: 380px;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+      }
+      .fixed-height {
+        width: 360px;
+        height: 48px;
+        overflow: hidden;
+      }
+      .outer-clip {
+        width: 285px;
+        overflow: hidden;
+      }
+      .inner-clip {
+        width: 530px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .partial-clip {
+        width: 137px;
+        height: 28px;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 20px;
+      }
+      .offscreen-spacer {
+        height: 110vh;
+      }
+      dialog:not([open]) {
+        display: none;
+      }
+      input[readonly] {
+        field-sizing: content;
+        font:
+          0.9em ui-monospace,
+          monospace;
+        color: inherit;
+        max-width: 100%;
+        padding: 2px 5px;
+        border: 0;
+        border-radius: 3px;
+        background: rgba(127, 127, 127, 0.15);
+      }
+      button {
+        padding: 7px 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>UnclipFind benchmark</h1>
+      <p class="lede">Open UnclipFind and try the search term in each example.</p>
+    </header>
+
+    <main>
+      <section id="ordinary">
+        <h2>Highlight visible text</h2>
+        <p class="test-box">Meet at the west entrance at 10 a.m.</p>
+        <p>
+          <label
+            >Search <input readonly value="west entrance" size="13" /> to highlight the meeting
+            point.</label
+          >
+        </p>
+      </section>
+
+      <section id="ellipsis">
+        <h2>Read past an ellipsis</h2>
+        <p class="test-box ellipsis">
+          Introduction to Modern Diffusion Models and Their Applications
+        </p>
+        <p>
+          <label
+            >Search <input readonly value="Diffusion" size="9" /> to see the rest of the
+            title.</label
+          >
+        </p>
+      </section>
+
+      <section id="line-clamp">
+        <h2>Read past a two-line preview</h2>
+        <p class="test-box clamp">
+          Follow the old lighthouse trail above the cliffs and stop at the beach for lunch. The
+          afternoon walk ends at the tide pools.
+        </p>
+        <p>
+          <label
+            >Search <input readonly value="tide pools" size="10" /> to see where the walk
+            ends.</label
+          >
+        </p>
+      </section>
+
+      <section id="fixed-overflow">
+        <h2>Find a row below a fixed-height box</h2>
+        <div class="test-box fixed-height">
+          Stop 1 · Old Mill<br />Stop 2 · Market Square<br />Stop 3 · Ferry Dock
+        </div>
+        <p>
+          <label
+            >Search <input readonly value="Ferry Dock" size="10" /> to reveal the third stop.</label
+          >
+        </p>
+      </section>
+
+      <section id="nested-clipping">
+        <h2>Find text inside two clipped boxes</h2>
+        <div class="test-box outer-clip">
+          <div class="inner-clip">
+            Take the coastal train past the old harbor, then transfer at Juniper Junction.
+          </div>
+        </div>
+        <p>
+          <label
+            >Search <input readonly value="Juniper Junction" size="16" /> to reveal the transfer
+            station.</label
+          >
+        </p>
+      </section>
+
+      <section id="partial-clipping">
+        <h2>Read a word cut in half</h2>
+        <div class="test-box partial-clip">Pack a weatherproof jacket.</div>
+        <p>
+          <label
+            >Search <input readonly value="weatherproof" size="12" /> to see the whole word.</label
+          >
+        </p>
+      </section>
+
+      <section id="visible-in-truncated">
+        <h2>Highlight the visible part of a clipped title</h2>
+        <p class="test-box ellipsis">Botany for Beginners on the Pacific Coast</p>
+        <p>
+          <label
+            >Search <input readonly value="Botany" size="6" /> to highlight the first word in
+            place.</label
+          >
+        </p>
+      </section>
+
+      <section id="split-inline">
+        <h2>Match a phrase across formatting</h2>
+        <p class="test-box">The trail passes a <span>silver</span> <strong>birch</strong> grove.</p>
+        <p>
+          <label
+            >Search <input readonly value="silver birch" size="12" /> to match both words
+            together.</label
+          >
+        </p>
+      </section>
+
+      <section id="unicode">
+        <h2>Match accents, emoji, and Japanese text</h2>
+        <p class="test-box">The travel journal reads “café 🌍 東京”.</p>
+        <p>
+          <label
+            >Search <input readonly value="café 🌍 東京" size="12" /> to highlight the entire
+            phrase.</label
+          >
+        </p>
+      </section>
+
+      <section id="regex">
+        <h2>Match shipment IDs with a pattern</h2>
+        <p class="test-box">Shipment PKG-104 arrived yesterday. Shipment PKG-208 is due today.</p>
+        <p>
+          <label
+            >Turn on <b>Use regular expression</b> and search
+            <input readonly value="PKG-\d{3}" size="10" />. Press Enter to find the second
+            ID.</label
+          >
+        </p>
+      </section>
+
+      <section id="details">
+        <h2>Open two nested disclosures</h2>
+        <details>
+          <summary>Island ferry timetable</summary>
+          <details>
+            <summary>Weekday service</summary>
+            <p>The first boat leaves at 07:45.</p>
+          </details>
+        </details>
+        <p>
+          <label
+            >Turn on <b>Include hidden content</b> and search
+            <input readonly value="07:45" size="5" /> to open both sections.</label
+          >
+        </p>
+      </section>
+
+      <section id="returns-faq">
+        <h2>Restore a closed FAQ after searching</h2>
+        <details>
+          <summary>How long do I have to return an order?</summary>
+          <p>You can return an order within 30 days of delivery.</p>
+        </details>
+        <p>
+          <label
+            >With <b>Include hidden content</b> on, search
+            <input readonly value="30 days" size="7" />. Choose <b>Restore</b> to close the
+            answer.</label
+          >
+        </p>
+      </section>
+
+      <section id="hidden-attribute">
+        <h2>Reveal hidden HTML and CSS text</h2>
+        <p hidden>Board at the north pier.</p>
+        <p style="display: none">Unload at the south ramp.</p>
+        <p>
+          With <b>Include hidden content</b> on, try
+          <label
+            ><input aria-label="HTML hidden example" readonly value="north pier" size="10" /> for
+            the hidden attribute</label
+          >
+          or
+          <label
+            ><input aria-label="CSS display none example" readonly value="south ramp" size="10" />
+            for CSS display: none</label
+          >.
+        </p>
+      </section>
+
+      <section id="shadow-dom">
+        <h2>Find text inside an open shadow root</h2>
+        <div id="open-shadow-host"></div>
+        <p>
+          <label
+            >Search <input readonly value="18 °C" size="5" /> to find the sensor reading inside the
+            component.</label
+          >
+        </p>
+      </section>
+
+      <section id="dynamic">
+        <h2>Keep a match when a page updates</h2>
+        <p id="dynamic-target" class="test-box">Harbor ferry departs at 09:15.</p>
+        <button id="replace-dynamic" type="button">Delay departure</button>
+        <p>
+          <label
+            >Search <input readonly value="Harbor ferry" size="12" />, then choose
+            <b>Delay departure</b>. The match stays highlighted at the new time.</label
+          >
+        </p>
+      </section>
+
+      <section id="closed-dialog">
+        <h2>Preview text inside a closed dialog</h2>
+        <dialog><p>Delete this itinerary?</p></dialog>
+        <p>
+          <label
+            >With <b>Include hidden content</b> on, search
+            <input readonly value="Delete this itinerary" size="21" />. The preview shows the prompt
+            while the dialog stays closed.</label
+          >
+        </p>
+      </section>
+
+      <section id="site-mutation">
+        <h2>Keep a page’s own layout change</h2>
+        <p id="site-owned-style" class="test-box ellipsis">
+          Weekend walking guide to the islands of Salt Marsh Bay
+        </p>
+        <button id="change-site-style" type="button">Widen title</button>
+        <p>
+          <label
+            >Search <input readonly value="Salt Marsh" size="10" />, then choose <b>Widen title</b>.
+            The match appears in place and <b>Restore</b> keeps the new width.</label
+          >
+        </p>
+      </section>
+
+      <section id="offscreen">
+        <h2>Jump to text below the viewport</h2>
+        <p>
+          <label
+            >Search <input readonly value="survey marker" size="13" /> to scroll to the last
+            line.</label
+          >
+        </p>
+        <div class="offscreen-spacer" aria-hidden="true"></div>
+        <p class="test-box">The trail ends at a bronze survey marker.</p>
+      </section>
+    </main>
+
+    <script>
+      const shadowHost = document.querySelector("#open-shadow-host");
+      const shadow = shadowHost.attachShadow({ mode: "open" });
+      const shadowText = document.createElement("p");
+      shadowText.textContent = "The station sensor reads 18 °C.";
+      shadow.append(shadowText);
+
+      document.querySelector("#replace-dynamic").addEventListener("click", () => {
+        const replacement = document.createElement("p");
+        replacement.id = "dynamic-target";
+        replacement.className = "test-box";
+        replacement.textContent = "Harbor ferry departs at 09:40.";
+        document.querySelector("#dynamic-target").replaceWith(replacement);
+      });
+
+      document.querySelector("#change-site-style").addEventListener("click", () => {
+        document.querySelector("#site-owned-style").style.width = "700px";
+      });
+    </script>
+  </body>
+</html>
