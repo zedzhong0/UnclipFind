@@ -4,6 +4,8 @@
 
 UnclipFind searches truncated titles and collapsed sections in Chrome and Firefox. It highlights the words hidden behind an ellipsis and can temporarily open a disclosure at the matching passage. Searches run entirely on your device.
 
+[Add UnclipFind to Chrome](https://chromewebstore.google.com/detail/unclipfind/jnhliflhgiopdhpaoaocjlfenhcpjjpp)
+
 ## Demos
 
 **Find a word beyond an ellipsis.** Searching for “Diffusion” reveals the rest of “Introduction to Modern…” while the title keeps its original width.
@@ -18,7 +20,7 @@ Try both cases on the [local benchmark page](demo/index.html) using the developm
 
 ## Status
 
-This repository currently targets the functional MVP. It provides clipping-aware literal and regular expression search, match navigation, a Shadow DOM search bar, targeted contextual revealing, exact highlights, and reversible page modifications. Browser-store listings are not published yet.
+This repository currently targets the functional MVP. It provides clipping-aware literal and regular expression search, match navigation, a Shadow DOM search bar, targeted contextual revealing, exact highlights, and reversible page modifications.
 
 | Capability                          | Native find              | UnclipFind MVP                  |
 | ----------------------------------- | ------------------------ | ------------------------------- |
@@ -48,7 +50,7 @@ Firefox:
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Choose **Load Temporary Add-on** and select `dist/firefox/manifest.json`.
 
-Activate the extension with its toolbar button. UnclipFind also suggests `Ctrl+Shift+F` (`Command+Shift+F` on macOS) as a shortcut. Chrome may show **Not set** if the suggested shortcut conflicts with an existing one. Chrome Web Store and Firefox Add-ons links will replace these instructions after publication.
+Activate the extension with its toolbar button. UnclipFind also suggests `Ctrl+Shift+F` (`Command+Shift+F` on macOS) as a shortcut. Chrome may show **Not set** if the suggested shortcut conflicts with an existing one.
 
 Start the benchmark in a separate terminal and leave it running while testing.
 
